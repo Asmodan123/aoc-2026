@@ -10,6 +10,12 @@ If you're stuck with Kotlin-specific questions or anything related to this templ
 - [Kotlin Slack][slack]
 - Template [issue tracker][issues]
 
+## `DayXX.kt` vs. `DayXXSI.kt`
+
+- `DayXX.kt` – the original "natural intelligence" solution, written by hand.
+- `DayXXSI.kt` – the "SuperIntelligence" variant, generated afterwards by [Claude][claude] from the natural intelligence version.
+  It solves the same puzzle (same results, same checks) and explains its alternative approach and optimizations in the file header comment.
+
 
 [^aoc]:
     [Advent of Code][aoc] – An annual event of Christmas-oriented programming challenges started December 2015.
@@ -17,6 +23,7 @@ If you're stuck with Kotlin-specific questions or anything related to this templ
     You can solve the puzzle and provide an answer using the language of your choice.
 
 [aoc]: https://adventofcode.com
+[claude]: https://claude.ai
 [docs]: https://kotlinlang.org/docs/home.html
 [github]: https://github.com/asmodan123
 [issues]: https://github.com/kotlin-hands-on/advent-of-code-kotlin-template/issues
