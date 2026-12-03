@@ -46,15 +46,15 @@ fun main() {
         return distance
     }
 
-    part1(readInput("Day02_test0")[0]).println()
-    part1(readInput("Day02_test1")[0]).println()
-    part1(readInput("Day02_test2")[0]).println()
-    part1(readInput("Day02_test3")[0]).println()
-    part1(readInput("Day02")[0]).println()
+    part1(readInput("Day02_test0")[0]).printAndCheck(16)
+    part1(readInput("Day02_test1")[0]).printAndCheck(11)
+    part1(readInput("Day02_test2")[0]).printAndCheck(30)
+    part1(readInput("Day02_test3")[0]).printAndCheck(35)
+    part1(readInput("Day02")[0]).printAndCheck(3544)
 
-    part2(readInput("Day02_test4")[0]).println()
-    part2(readInput("Day02_test5")[0]).println()
-    part2(readInput("Day02_test6")[0]).println()
-    part2(readInput("Day02_test7")[0]).println()
-    part2(readInput("Day02")[0]).println()
+    part2(readInput("Day02_test4")[0]).printAndCheck(32)
+    part2(readInput("Day02_test5")[0]).printAndCheck(33)
+    part2(readInput("Day02_test6")[0]).printAndCheck(55)
+    part2(readInput("Day02_test7")[0]).printAndCheck(103)
+    part2(readInput("Day02")[0]).printAndCheck(5683)
 }
