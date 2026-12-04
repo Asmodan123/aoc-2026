@@ -39,7 +39,7 @@ fun main() {
         return matchingPattern ?: barcode
     }
 
-    fun barcodeMatchesPatternFaster(barcode: String, pattern: String):Boolean {
+    fun barcodeMatchesPatternFaster(barcode: String, pattern: String): String? {
         val patternCode = pattern.toCharArray()
         barcode.forEachIndexed { index, instruction ->
             val patternIndexOfInstruction = index % pattern.length
@@ -47,22 +47,17 @@ fun main() {
                 if (patternCode[patternIndexOfInstruction] == '?') {
                     patternCode[patternIndexOfInstruction] = instruction
                 }
-                if (instruction != patternCode[patternIndexOfInstruction]) return false
+                if (instruction != patternCode[patternIndexOfInstruction]) return null
             }
         }
-        return true
+        return String(patternCode)
     }
 
-        fun getPatternFaster(barcode: String): String {
-        var matchingPattern: String? = ""
-        for (instruction in barcode) {
-            matchingPattern += instruction
-            if (barcodeMatchesPatternFaster(barcode, matchingPattern)) {
-                break;
-            }
-        }
-        println("Barcode $barcode => pattern: $matchingPattern")
-        return matchingPattern ?: barcode
+    fun getPatternFaster(barcode: String): String {
+        val pattern = (1..barcode.length).
+            firstNotNullOf { len -> barcodeMatchesPatternFaster(barcode, barcode.take(len)) }
+        println("Barcode $barcode => pattern: $pattern")
+        return pattern
     }
 
 
