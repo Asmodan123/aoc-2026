@@ -2,7 +2,9 @@ import kotlin.math.sqrt
 
 private typealias Grid = MutableMap<Int, MutableSet<Int>>
 private typealias GridMap = Array<Array<Int>>
-private typealias Point = Pair<Int, Int>
+typealias Point = Pair<Int, Int>
+operator fun Point.plus(other: Point) = Pair(first + other.first, second + other.second)
+operator fun Point.minus(other: Point) = Point(first - other.first, second - other.second)
 
 fun main() {
     fun Grid.isCorner(id: Int): Boolean = this[id]?.size == 2
@@ -25,8 +27,6 @@ fun main() {
     }
 
     fun Point.rotateLeft(): Point = Pair(-1 * this.second, this.first)
-    operator fun Point.plus(other: Point) = Pair(first + other.first, second + other.second)
-    operator fun Point.minus(other: Point) = Point(first - other.first, second - other.second)
 
     fun buildGridMap(grid: Grid): GridMap {
         val length = grid.lenght()

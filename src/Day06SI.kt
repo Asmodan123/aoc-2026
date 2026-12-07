@@ -76,9 +76,6 @@ private val symmetries: List<(Pair<Int, Int>) -> Pair<Int, Int>> = listOf(
     { (x, y) -> -x to y }, { (x, y) -> y to x }, { (x, y) -> x to -y }, { (x, y) -> -y to -x },
 )
 
-private operator fun Pair<Int, Int>.plus(o: Pair<Int, Int>) = (first + o.first) to (second + o.second)
-private operator fun Pair<Int, Int>.minus(o: Pair<Int, Int>) = (first - o.first) to (second - o.second)
-
 fun main() {
     fun part1(input: List<String>): Int {
         val g = GridGraph(input)
