@@ -52,35 +52,48 @@ class MainBoard(val input: List<String>) {
     fun isDamaged(x:Int, y:Int): Boolean = getPartAt(x, y).isDamagad()
 
     fun partFitsAtPosition(part:Part, x: Int, y: Int): Boolean {
-        var needsConnection = needsConnetionInDirection(S, x, y-1)
-        var isDamaged = isDamaged(x, y-1)
-        if (N in part.connections && !needsConnection && !isDamaged ||
-            N !in part.connections && needsConnection) {
-            return false
-        }
+          return partFitToNeigbour(N in part.connections, S, x, y-1) &&
+                 partFitToNeigbour(S in part.connections, N, x, y+1) &&
+                 partFitToNeigbour(E in part.connections, W, x+1, y) &&
+                 partFitToNeigbour(W in part.connections, E, x-1, y)
+    }
 
-        needsConnection = needsConnetionInDirection(N, x, y+1)
-        isDamaged = isDamaged(x, y+1)
-        if (S in part.connections && !needsConnection && !isDamaged ||
-            S !in part.connections && needsConnection) {
-            return false
-        }
-
-        needsConnection = needsConnetionInDirection(E, x-1, y)
-        isDamaged = isDamaged(x-1, y)
-        if (W in part.connections && !needsConnection && !isDamaged ||
-            W !in part.connections && needsConnection) {
-            return false
-        }
-
-        needsConnection = needsConnetionInDirection(W, x+1, y)
-        isDamaged = isDamaged(x+1, y)
-        if (E in part.connections && !needsConnection && !isDamaged  ||
-            E !in part.connections && needsConnection) {
+    fun partFitToNeigbour(hasConnectionToNeigbour:Boolean, neighbourDirection: Direction, x:Int, y: Int):Boolean {
+        val needsConnection = needsConnetionInDirection(neighbourDirection, x, y)
+        val isDamaged = isDamaged(x, y)
+        if (hasConnectionToNeigbour && !needsConnection && !isDamaged ||
+            !hasConnectionToNeigbour && needsConnection) {
             return false
         }
         return true
     }
+
+    fun partFitsAtPositionPossibly(part:Part, x: Int, y: Int): Boolean {
+        return partFitToPossibleNeigbour(N in part.connections, S, x, y-1) &&
+               partFitToPossibleNeigbour(S in part.connections, N, x, y+1) &&
+               partFitToPossibleNeigbour(E in part.connections, W, x+1, y) &&
+               partFitToPossibleNeigbour(W in part.connections, E, x-1, y)
+    }
+
+    fun partFitToPossibleNeigbour(hasConnectionToNeigbour:Boolean, neighbourDirection: Direction, x:Int, y: Int):Boolean {
+        if (isDamaged(x, y)) {
+            return board[y][x].second.any() { neighbourDirection in it.connections }
+        } else {
+            return hasConnectionToNeigbour == needsConnetionInDirection(neighbourDirection, x, y)
+        }
+    }
+
+    fun setPossbileMatchingPart(x: Int, y: Int):Boolean {
+        if (getPartAt(x, y).isDamagad()) {
+            val matchingPart = board[y][x].second.singleOrNull() { partFitsAtPositionPossibly(it, x,y) }
+            if (matchingPart != null) {
+                board[y][x] = Pair(matchingPart, mutableSetOf())
+                return true
+            }
+        }
+        return false
+    }
+
 
     fun setMatchingPart(x: Int, y: Int):Boolean {
         if (getPartAt(x, y).isDamagad()) {
@@ -159,6 +172,14 @@ fun main() {
                 }
             }
         } while (partChanged)
+        do {
+            partChanged = false
+            for (y in 0 ..< board.getHeight()) {
+                for (x in 0 ..< board.getWidth()) {
+                    partChanged = board.setPossbileMatchingPart(x, y) || partChanged
+                }
+            }
+        } while (partChanged)
         board.printBoard()
         return board.getPrintingCosts();
     }
@@ -170,4 +191,5 @@ fun main() {
     part1(readInput("Day09")).printAndCheck(8049128194L)
 
 //    part2(readInput("Day09_test4")).printAndCheck(662985L)
+//    part2(readInput("Day09_test3")).printAndCheck(2663193L)
 }
